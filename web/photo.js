@@ -19,7 +19,7 @@ function cutout(c){
  for(let y=1;y<h-1;y++)rim.push(y*w,y*w+w-1);
  // Transparent artwork already has a mask. For photos, require one consistent
  // backdrop instead of treating every color along the four edges as removable.
- if(rim.filter(i=>p[i*4+3]<20).length>.7*rim.length)return cropAlpha(c);
+ if(rim.filter(i=>p[i*4+3]<20).length>.1*rim.length)return c;
  const quantile=(a,f)=>a.sort((a,b)=>a-b)[Math.floor(f*a.length)];
  const [r,g,b]=[0,1,2].map(k=>quantile(rim.map(i=>p[i*4+k]),.5));
  const distance=i=>Math.max(Math.abs(p[4*i]-r),Math.abs(p[4*i+1]-g),Math.abs(p[4*i+2]-b));
@@ -77,9 +77,9 @@ function cutout(c){
   if(y&&((p[i]>127)!==(p[i-4*w]>127)))perimeter++;
  }
  if(perimeter>3.6*(right-left+bottom-top))return null;
- const masked=canvas(w,h);masked.getContext('2d').putImageData(image,0,0);return cropAlpha(masked);
+ const masked=canvas(w,h);masked.getContext('2d').putImageData(image,0,0);return masked;
 }
-function outline(c,rounded=false){
+function outlinedImage(c,rounded=false){
  const w=c.width,h=c.height,r=Math.max(3,Math.round(Math.max(w,h)*.023)),b=r+3;
  const out=canvas(w+2*b,h+2*b),g=out.getContext('2d');
  if(rounded){
@@ -89,7 +89,10 @@ function outline(c,rounded=false){
   for(let i=0;i<48;i++){const t=i*Math.PI/24;g.drawImage(c,b+r*Math.cos(t),b+r*Math.sin(t))}
   g.globalCompositeOperation='source-in';g.fillStyle='white';g.fillRect(0,0,out.width,out.height);g.globalCompositeOperation='source-over';
  }
- g.drawImage(c,b,b);return out.toDataURL('image/webp',.92);
+ g.drawImage(c,b,b);return out;
+}
+function outline(c,rounded=false){
+ return outlinedImage(c,rounded).toDataURL('image/webp',.92);
 }
 async function processPhoto(file,isAvatar){
  const url=URL.createObjectURL(file),img=new Image();
@@ -98,7 +101,10 @@ async function processPhoto(file,isAvatar){
   const original=canvas(Math.max(1,Math.round(img.width*f)),Math.max(1,Math.round(img.height*f)));
   const g=original.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(img,0,0,original.width,original.height);
   if(isAvatar)return original.toDataURL('image/jpeg',.88);
-  const full=outline(original,true),subject=cutout(original);
-  return {original,full,pic:subject?outline(subject):full,cut:!!subject};
+  const subject=cutout(original),cropped=cropAlpha(subject||original);
+  if(!cropped)throw Error('Empty image');
+  // An iOS cutout already has transparency. Keep an unoutlined variant too.
+  const full=subject===original?cropped.toDataURL('image/webp',.92):outline(original,true);
+  return {original,full,pic:subject?outline(cropped):full,cut:!!subject,mask:subject||original,border:true,transparent:subject===original};
  }finally{URL.revokeObjectURL(url)}
 }

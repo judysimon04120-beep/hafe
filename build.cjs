@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node
 const dir=path.join(__dirname,'web'),dist=path.join(__dirname,'dist');
 const bytes=file=>fs.readFileSync(path.join(dir,file));
 const text=file=>bytes(file).toString('utf8').replace(/^\uFEFF/,'');
-const scripts=['icons','core','data','photo','ui','meals','health','pwa','journal','app'].map(n=>n+'.js');
+const scripts=['icons','core','data','photo','ui','studio','meals','health','pwa','journal','app'].map(n=>n+'.js');
 const images='logo journal sun haffy bagel beef bun chicken coffee corn eggs greens noodles porridge potato rice sandwich soy haffy180 haffy192 haffy512 maskable'.split(' ');
 const files=['index.html','style.css','manifest.webmanifest',...scripts,...images.map(n=>'assets/'+n+'.png')];
 const allowed=new Set([...files,'sw.js','_headers','LICENSE-lucide.txt']);
