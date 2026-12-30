@@ -8,22 +8,11 @@
 - 换电脑：用 `git clone https://github.com/judysimon04120-beep/hafe.git` 下载代码和提交历史。源码 ZIP 也可以交给其他 AI，但不含版本历史。
 - 在仓库首页看到 `README.md`、`build.cjs`、`web/` 和 `tests/` 后，核对最新提交。如提示冲突，先停下，不要强制覆盖。
 
-## 2 · 让手机有一个固定的 HTTPS 网址
+## 2 · 用固定的正式入口
 
-代码上传不等于网站上线。先决定谁可以访问。**仓库可见性与线上应用的访问权限分别管理。** 普通静态站点的前端代码和内置图片可被访问者获取；个人饮食记录不随网站发布。公开托管前，先替换参考截图中的示例食物图或确认授权。如果只想自己打开，请先讨论访问限制，不要直接公开部署。
+[打开 HAFE](https://judysimon04120-beep.github.io/hafe/)。这是网页应用入口，不是 GitHub 源码页面。建议日常只用这个网址安装到主屏幕。入口公开，但应用不上传个人记录。
 
-确定可以发布后，以下以 Cloudflare Pages 为例。到 Workers & Pages，创建应用，选择 Pages，导入已有 Git 仓库。只授权 `hafe`。核对下面各项后再部署：
-
-| 设置项 | 填什么 |
-| --- | --- |
-| 生产分支 | `main` |
-| 框架预设 | 无（None） |
-| 根目录 | 保持仓库根目录 |
-| 构建命令 | `node build.cjs` |
-| 构建输出目录 | `dist` |
-| Node 版本 | 如需指定，环境变量 `NODE_VERSION` 设为 `22` |
-
-保存固定的生产网址。不要把某次预览的临时地址当作日常入口。已连接自动部署时，后续修改 `main` 可能自动更新正式站点。部署包 `HAFE-PWA.zip` 是手动托管的备用成品，与连接 Git 二选一；它不是手机安装包。
+GitHub Pages 使用 GitHub Actions 模式。合并到 `main` 的应用、测试、构建和发布配置改动会触发 [HAFE Pages](https://github.com/judysimon04120-beep/hafe/actions/workflows/pages.yml)。构建先运行核心测试，只将 `dist/` 部署到站点。仅改说明文档不会触发更新。发布前先在本地验证，再合并到 `main`。如需重新发布，在该工作流中选 Run workflow 和 main。无需购买域名或上传压缩包。
 
 ## 3 · 添加荷包蛋图标
 
@@ -46,4 +35,4 @@
 - 交给其他 AI 时，可提供最新源码 ZIP 或只授权目标仓库，让它先读 `AI-HANDOVER.md`。请它在新分支上改，测试后给你预览。确定喜欢再合并到 `main`。不要让不熟悉的改动直接上线。
 - 更新时先联网打开，进入「我的 → 安装与离线 → 检查离线资源」。如已有新版，保存手头的记录，关闭所有 HAFE 窗口和标签页，稍后重新打开。不需要删除图标或清除数据。
 
-参考：[GitHub 新建仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) · [Pages 连接 Git](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Apple 主屏幕网页应用](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+参考：[GitHub 新建仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) · [GitHub Pages](https://docs.github.com/en/pages) · [Apple 主屏幕网页应用](https://support.apple.com/guide/iphone/iphea86e5236/ios)

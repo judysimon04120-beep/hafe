@@ -2,6 +2,8 @@
 
 **Eat well, live free, enjoy all.**
 
+[打开 HAFE 手机应用](https://judysimon04120-beep.github.io/hafe/) · 用 Safari 或 Chrome 打开后，查看「我的 → 安装与离线」。
+
 HAFE 是为自己做的手机饮食手账。一个荷包蛋图标，一餐一张白边贴纸。无需注册，没有广告、会员或联网识别服务。
 
 - 第一次用：看 [GitHub 与手机安装](docs/GitHub与手机安装.md)。
@@ -31,6 +33,6 @@ node --test tests/core.test.cjs
 
 ## 素材与隐私
 
-`brand/` 保存字母标、手账、荷包蛋和 Haffy 的 SVG 设计稿。线性图标许可见 [Lucide 许可](web/LICENSE-lucide.txt)。部分内置食物示例图片整理自用户提供的参考截图，仅供私人体验，公开上线前请替换为自有或获授权的素材。本仓库公开，任何人都可查看代码和内置示例。请勿将真实记录、导出的 JSON 或私人照片提交到仓库或 Issue。
+`brand/` 保存字母标、手账、荷包蛋和 Haffy 的 SVG 设计稿。线性图标许可见 [Lucide 许可](web/LICENSE-lucide.txt)。当前发布版使用原创食物贴纸，矢量源文件见 `brand/food/`。本仓库公开，任何人都可查看代码和内置示例。请勿将真实记录、导出的 JSON 或私人照片提交到仓库或 Issue。
 
 手账保存在当前设备的本地浏览器存储中。不要用无痕模式；换设备、清理网站数据、删除应用或更换域名前，先导出并妥善保存 JSON。它可能包含照片、个人资料及健康记录，不要上传到代码仓库、托管平台或交给 AI。
