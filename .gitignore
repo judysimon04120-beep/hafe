@@ -1,0 +1,8 @@
+node_modules/
+dist/
+HAFE.html
+*.zip
+*.json
+*.log
+.env*
+.DS_Store
