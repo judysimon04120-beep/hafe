@@ -1,26 +1,16 @@
 # 从 GitHub 到手机桌面
 
-第一次只需要做第 1 步。后面的步骤可以等准备好再一起操作。
+## 1 · 用 GitHub 保存代码
 
-## 1 · 建一个只属于你的代码仓库
+本项目使用 [judysimon04120-beep/hafe](https://github.com/judysimon04120-beep/hafe)，可见性为 **Public（公开）**。不需要重复创建仓库。任何人都能查看源码、内置素材和提交历史。不要把自己的健康数据、照片、JSON 备份或密钥加入仓库、Issue 或公开讨论。
 
-1. 登录 GitHub，打开 [新建仓库（预填 hafe、Private）](https://github.com/new?name=hafe&visibility=private)。Owner 选自己的账号。
-2. 确认名称 `hafe`、可见性 **Private**。描述可留空。不要添加 README、.gitignore、License 或模板。本机已经准备好了项目，不需要再初始化。
-3. 点 **Create repository**。看到空仓库和 Quick setup 就成功了。复制地址栏里的仓库网址即可。不要分享密码、验证码或访问令牌。
-
-**不用手动上传 ZIP。** 这台电脑的 `HAFE` 目录已经有 Git 历史。确认空仓库的地址和上传范围后，可在这个目录关联远端，再把已保存的版本推上去。需要登录时，由你在官方窗口操作。
-
-```sh
-# 仅限已经有本地提交、尚未关联远端的原项目。把 YOUR_NAME 换成你的账号。
-git remote add origin https://github.com/YOUR_NAME/hafe.git
-git push -u origin main
-```
-
-刷新 GitHub，看到 Private 标记、`README.md`、`build.cjs`、`web/` 和 `tests/` 即可。如果远端已有内容或提示冲突，先停下，不要强制覆盖。源码 ZIP 是可移交的快照，不含 `.git` 历史；换电脑时优先克隆已经上传的私有仓库。
+- 原电脑：在项目目录执行 `git status` 检查改动，确认没有个人文件，提交审核后的改动后再推送。第一次推送命令为 `git push -u origin main`。需要登录时由账号持有人在官方窗口操作，不要向他人发送密码或验证码。
+- 换电脑：用 `git clone https://github.com/judysimon04120-beep/hafe.git` 下载代码和提交历史。源码 ZIP 也可以交给其他 AI，但不含版本历史。
+- 在仓库首页看到 `README.md`、`build.cjs`、`web/` 和 `tests/` 后，核对最新提交。如提示冲突，先停下，不要强制覆盖。
 
 ## 2 · 让手机有一个固定的 HTTPS 网址
 
-代码上传不等于网站上线。先决定谁可以访问。**私有 GitHub 仓库不代表部署后的网站也私有。** 普通静态站点的前端代码和内置图片可被访问者获取；个人饮食记录不随网站发布。公开托管前，先替换参考截图中的示例食物图或确认授权。如果只想自己打开，请先讨论访问限制，不要直接公开部署。
+代码上传不等于网站上线。先决定谁可以访问。**仓库可见性与线上应用的访问权限分别管理。** 普通静态站点的前端代码和内置图片可被访问者获取；个人饮食记录不随网站发布。公开托管前，先替换参考截图中的示例食物图或确认授权。如果只想自己打开，请先讨论访问限制，不要直接公开部署。
 
 确定可以发布后，以下以 Cloudflare Pages 为例。到 Workers & Pages，创建应用，选择 Pages，导入已有 Git 仓库。只授权 `hafe`。核对下面各项后再部署：
 
