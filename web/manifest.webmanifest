@@ -1,0 +1,17 @@
+{
+  "name": "HAFE · 饮食手账",
+  "short_name": "HAFE",
+  "description": "一餐一张贴纸，记录饮食、饮水、步数和体重。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8f1",
+  "theme_color": "#f5f6f0",
+  "icons": [
+    {"src":"assets/haffy192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"assets/haffy512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"assets/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
