@@ -1,0 +1,12 @@
+<resources>
+  <color name="icon_base">#a5c77f</color>
+  <style name="Hafe" parent="android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">#f5f6f0</item>
+    <item name="android:colorAccent">#4B7553</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#f5f6f0</item>
+    <item name="android:navigationBarColor">#f5f6f0</item>
+    <item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+</resources>

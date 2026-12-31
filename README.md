@@ -4,6 +4,8 @@
 
 [打开 HAFE 手机应用](https://judysimon04120-beep.github.io/hafe/) · 用 Safari 或 Chrome 打开后，查看「我的 → 安装与离线」。
 
+[下载 Android 安装包（v1.0.1-r2）](https://github.com/judysimon04120-beep/hafe/releases/download/v1.0.1/HAFE-v1.0.1-r2.apk) · 已安装 APK 请先备份再覆盖更新，不要卸载。APK 和浏览器的记录相互独立。开发说明见 [Android](android/README.md)。
+
 HAFE 是为自己做的手机饮食手账。一个荷包蛋图标，一餐一张白边贴纸。无需注册，没有广告、会员或联网识别服务。
 
 - 第一次用：看 [GitHub 与手机安装](docs/GitHub与手机安装.md)。

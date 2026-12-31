@@ -17,6 +17,8 @@
 
 `manifest.webmanifest` 的相对路径支持子目录。`pwa.js` 管理安装提示、离线状态；`sw.js` 是模板，`build.cjs` 注入资源列表和内容版本。新增静态资源要更新构建白名单、缓存类型和测试。单文件构建还会替换 `data.js` 第一行的图片表，改文件结构时需同时调整构建逻辑。不要直接改构建结果。
 
+`android/` 是独立离线 APK 的外壳，打包时从 `dist/` 读取资源。修改 APK 请读 [Android 说明](android/README.md)，保留应用 ID、签名和 WebView 站点源，增大 versionCode。Android 不会随 Pages 自动更新。
+
 ## 保护已有记录
 
 - IndexedDB `hafe-diary-v1` → 对象仓库 `app` → 键 `diary`。本地写入过渡键 `hafe-pending-v1`；降级键 `hafe-v1`。备份 JSON 版本为 `1`。如扩展格式，先做旧备份恢复测试、无损迁移与回滚方案。不要为排错清空用户存储。

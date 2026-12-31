@@ -2,6 +2,12 @@ node_modules/
 dist/
 HAFE.html
 *.zip
+*.apk
+*.p12
+*.jks
+*.keystore
+*.dpapi
+/new-output/
 *.json
 *.log
 .env*
